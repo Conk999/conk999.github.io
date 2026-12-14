@@ -8,7 +8,7 @@ Saya mahasiswa Teknik Informatika di Telkom University yang berfokus pada pengem
 
 ## Proyek
 
-- [Dynamic Notch](https://github.com/Conk999/DynamicNotch-Windhawk) menyatukan kontrol media, audio, berkas, dan jadwal di Windows 11.
+- [Dynamic Notch](https://github.com/Conk999/DynamicNotch-Windhawk) menyatukan kontrol media, audio, berkas, dan jadwal di Windows 11. Pilih **Play Demo** di [galeri proyek](https://conk999.github.io/#project) untuk menonton demo 41 detik.
 - [Personal Finance Tracker](https://github.com/Conk999/Personal-Finance-Tracker) menghubungkan Gmail, Google Sheets, dan Telegram untuk mencatat transaksi.
 - [Menu & Bahan Baku Restoran](https://github.com/Conk999/Tubes-STD-Menu-Bahan-Baku-Restoran) adalah proyek mata kuliah Struktur Data dengan C++ yang masih dalam pengembangan.
 
@@ -18,4 +18,4 @@ Buka [index.html](index.html) di browser. Situs memakai HTML, CSS, JavaScript, L
 
 Grafik kontribusi memakai data dari [kalender GitHub](https://github.com/users/Conk999/contributions). Untuk memperbarui salinan data, jalankan `node update-github.mjs` dengan Node.js 20 atau lebih baru dan koneksi internet.
 
-Font Anton, Inter, dan IBM Plex Mono serta ikon dan pustaka JavaScript disertakan dengan lisensi di folder [assets](assets). Gambar Dynamic Notch berasal dari dokumentasi proyek. Pratinjau pencatat keuangan dan aplikasi restoran.
+Font Anton, Inter, dan IBM Plex Mono serta ikon dan pustaka JavaScript disertakan dengan lisensi di folder [assets](assets). Pratinjau Dynamic Notch diambil dari video demo proyek. Video tersedia dalam format horizontal untuk desktop dan vertikal untuk ponsel.

@@ -205,19 +205,34 @@ document.fonts.ready.then(fitType);
 fitType();
 
 const dialog = get("dialog");
+const demo = get("#demo");
+const demoError = get(".demo-error");
 const gallery = get("#gallery");
 const more = get("#more");
 let displayed = 0;
 
 function thumbnail(container, project) {
-  container.classList.toggle("notch", project.gambar.endsWith("/notch.png"));
   const image = container.querySelector("img");
   image.src = project.gambar;
   image.alt = project.alt;
 }
 
-function openCase(project) {
-  thumbnail(get("dialog .thumb"), project);
+function openCase(project, playDemo = false) {
+  const cover = get("dialog .thumb");
+  const vertical = Boolean(project.demo?.ponsel && matchMedia("(max-width: 600px) and (orientation: portrait)").matches);
+  dialog.classList.toggle("with-demo", Boolean(project.demo));
+  dialog.classList.toggle("vertical", vertical);
+  demo.hidden = !project.demo;
+  cover.hidden = Boolean(project.demo);
+  demoError.hidden = true;
+  if (project.demo) {
+    demo.setAttribute("aria-label", "Demo " + project.nama);
+    demo.poster = vertical ? project.demo.posterPonsel : project.gambar;
+    demo.src = vertical ? project.demo.ponsel : project.demo.layarLebar;
+    demoError.querySelector("a").href = demo.src;
+  } else {
+    thumbnail(cover, project);
+  }
   setText("#case-type", project.kategori);
   setText("#case-title", project.nama);
   setText("#problem", project.masalah);
@@ -230,9 +245,26 @@ function openCase(project) {
   setText("#source span", local ? "View homepage" : "View on GitHub");
   dialog.showModal();
   dialog.scrollTop = 0;
+  if (playDemo) {
+    demo.play().catch(error => {
+      // Native controls remain available if the browser requires another tap.
+      if (error.name === "NotAllowedError" && dialog.open) demo.focus({ preventScroll: true });
+    });
+  }
   window.portfolioMotion?.openDialog();
 }
+demo.addEventListener("error", () => {
+  if (dialog.open && demo.hasAttribute("src")) demoError.hidden = false;
+});
+dialog.addEventListener("close", () => {
+  if (dialog.open || !demo.hasAttribute("src")) return;
+  demo.pause();
+  demo.removeAttribute("src");
+  demo.removeAttribute("poster");
+  demo.load();
+});
 function closeCase() {
+  demo.pause();
   if (window.portfolioMotion) window.portfolioMotion.closeDialog();
   else dialog.close();
 }
@@ -259,6 +291,22 @@ function loadProjects(advanceFocus = false) {
     const button = card.querySelector("button");
     button.setAttribute("aria-label", "View case — " + project.nama);
     button.addEventListener("click", () => openCase(project));
+    if (project.demo) {
+      const launch = document.createElement("button");
+      launch.className = "demo-launch";
+      launch.setAttribute("aria-haspopup", "dialog");
+      launch.setAttribute("aria-label", "Putar demo " + project.nama + " · " + project.demo.durasi);
+      const badge = document.createElement("span");
+      badge.className = "demo-badge";
+      const duration = document.createElement("span");
+      duration.textContent = project.demo.durasi;
+      badge.append("Play demo", duration);
+      const image = card.querySelector(".thumb");
+      image.append(badge);
+      launch.append(image);
+      launch.addEventListener("click", () => openCase(project, true));
+      card.prepend(launch);
+    }
     gallery.append(card);
     displayed++;
   }

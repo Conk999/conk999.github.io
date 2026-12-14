@@ -45,7 +45,13 @@ const proyek = [
   {
     nama: "Dynamic Notch",
     kategori: "Windows 11 mod  /  C++ · Windhawk",
-    gambar: "assets/proyek/notch.png",
+    gambar: "assets/proyek/dynamic-notch.webp",
+    demo: {
+      layarLebar: "assets/proyek/dynamic-notch.mp4",
+      ponsel: "assets/proyek/dynamic-notch-mobile.mp4",
+      posterPonsel: "assets/proyek/dynamic-notch-mobile.webp",
+      durasi: "0:41",
+    },
     alt: "Tab kontrol media pada Dynamic Notch untuk Windows 11",
     masalah: "Mengganti lagu, memilih mikrofon, atau melihat agenda sering membuat pengguna beralih jendela. Dynamic Notch menyatukan fungsi itu dalam panel kecil di bagian atas layar Windows 11.",
     solusi: "Mod Windhawk ini memakai C++ dan antarmuka bawaan Windows untuk mengikuti perubahan media serta perangkat audio. Lima tab menjaga panel tetap ringkas, sementara gerak pegas disinkronkan dengan penyegaran layar.",

@@ -140,7 +140,7 @@
 
   function projects(cards) {
     reveal(cards, 30, .08);
-    interactive(cards.map(card => card.querySelector("button")), 4, .985);
+    interactive(cards.flatMap(card => Array.from(card.querySelectorAll("button"))), 4, .985);
     for (const card of cards) {
       const surface = card.querySelector(".thumb");
       surface.addEventListener("pointermove", event => {
