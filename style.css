@@ -97,7 +97,7 @@ nav a[aria-current]::before{content:"";position:absolute;left:-14px;top:calc(50%
 }
 .poster::after{content:"";position:absolute;inset:48% 9% 0;pointer-events:none;background:radial-gradient(ellipse 56% 45% at 50% 45%,#06141b99,transparent)}
 .given,.role{z-index:1}
-.given{top:46%;color:#fff8ee}
+.given{top:46%;color:#fff}
 .role{
   position:absolute;top:95%;width:100%;display:flex;align-items:center;justify-content:center;gap:22px;
   color:var(--paper);font:500 clamp(13px,1.75cqw,21px)/1.4 Plex,monospace;
@@ -121,9 +121,10 @@ h2 span{color:var(--accent)}
   --night:#0c1446;
   --ocean:#2b5c92;
   --sky:#b3cde0;
-  --ink:var(--night);
-  --steel:#263e61;
+  --ink:#081631;
+  --steel:#1b3352;
   --silver:#2b5c9240;
+  color-scheme:only light;
   position:relative;display:grid;grid-template-columns:38% 1fr;gap:8%;border-radius:34px;
   isolation:isolate;color:var(--ink);padding:clamp(42px,5.4vw,92px);
   background:
