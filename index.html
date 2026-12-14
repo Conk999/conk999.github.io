@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06141b">
+  <meta name="description" content="Portofolio Fauzan Yusuf Habibie, mahasiswa Teknik Informatika yang berfokus pada pengembangan aplikasi fullstack.">
+  <title>Fauzan Yusuf Habibie — Fullstack Developer</title>
+  <link rel="canonical" href="https://conk999.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://conk999.github.io/">
+  <meta property="og:title" content="Fauzan Yusuf Habibie — Fullstack Developer">
+  <meta property="og:description" content="Kenali perjalanan saya di Teknik Informatika dan lihat proyek web, otomasi, serta aplikasi Windows yang saya kembangkan.">
+  <meta property="og:image" content="https://conk999.github.io/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fauzan Yusuf Habibie — Fullstack Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="profil.js"></script>
+  <script defer src="github.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="assets/vendor/framer-motion-dom.js"></script>
+  <script defer src="motion.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+    <symbol id="solve" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM9 22h6M12 18v-6l-2-2m2 2 2-2"/></symbol>
+    <symbol id="think" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6M6 12l3-4 3 3 2-3"/></symbol>
+    <symbol id="learn" viewBox="0 0 24 24"><path d="m2 5 5-1 5 2 5-2 5 1v14l-5-1-5 2-5-2-5 1zM12 6v14"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  </svg>
+  <a class="skip" href="#about">Lewati sampul</a>
+  <header>
+    <div class="wrap nav-bar">
+      <a class="logo" href="#home" aria-label="Fauzan Yusuf Habibie — Beranda"><img src="assets/mark.svg" alt="FYH" width="77" height="28"></a>
+      <nav aria-label="Navigasi utama" id="navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#about">About</a>
+        <a href="#project">Project</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="pill" href="#contact">Contact me <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <button id="menu" aria-label="Menu navigasi" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section id="home" tabindex="-1" aria-label="Beranda">
+      <div class="wrap stage">
+        <aside class="social-rail" aria-label="Media sosial"></aside>
+        <div class="poster">
+          <h1 class="sr-only">Fauzan Yusuf Habibie</h1>
+          <div aria-hidden="true" class="word surname"><span>Habibie</span></div>
+          <img class="portrait" src="assets/fauzan.webp" width="1024" height="1535" alt="Fauzan Yusuf Habibie mengenakan kacamata hitam dan kemeja putih" fetchpriority="high">
+          <div aria-hidden="true" class="word given"><span>Fauzan</span></div>
+          <p class="role">Fullstack Developer</p>
+        </div>
+        <a class="scroll" href="#about">Scroll down <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section id="about" class="wrap paper" tabindex="-1" aria-labelledby="about-title">
+      <div class="bio">
+        <h2 id="about-title">About me<span>.</span></h2>
+        <dl>
+          <div><dt>Nama</dt><dd>Fauzan Yusuf Habibie</dd></div>
+          <div><dt>Lokasi</dt><dd id="location"></dd></div>
+          <div><dt>Spesialisasi</dt><dd>Fullstack Development</dd></div>
+          <div><dt>Status</dt><dd id="student-status"></dd></div>
+        </dl>
+        <div class="bio-actions">
+          <a class="pill dark" id="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <span id="cv-pending">CV menyusul</span>
+          <a class="pill dark" id="cv" hidden>Download CV <svg aria-hidden="true"><use href="#download"/></svg></a>
+        </div>
+      </div>
+      <div class="story">
+        <p id="intro"></p>
+        <p id="focus"></p>
+        <div id="skills"></div>
+      </div>
+    </section>
+    <div class="marquee" aria-hidden="true"><div class="track"></div></div>
+    <section class="wrap journey" id="journey" aria-labelledby="journey-title">
+      <div class="journey-intro">
+        <h2 id="journey-title">My journey<span>.</span></h2>
+        <svg class="orbit" viewBox="0 0 420 210" aria-hidden="true">
+          <defs>
+            <linearGradient id="trail" x2="1" y2="1">
+              <stop stop-color="#9bcbff"/><stop offset=".45" stop-color="#378cff"/><stop offset="1" stop-color="#0356c5" stop-opacity=".14"/>
+            </linearGradient>
+          </defs>
+          <g id="rings" stroke="url(#trail)" stroke-width=".85"></g>
+        </svg>
+      </div>
+      <ol id="timeline"></ol>
+    </section>
+    <section id="project" class="wrap archive" tabindex="-1" aria-labelledby="archive-title">
+      <div class="heading">
+        <h2 id="archive-title">Archived works<span>.</span></h2>
+        <span class="counter"></span>
+      </div>
+      <div id="gallery"></div>
+      <div class="pagination">
+        <button class="pill" id="more" aria-controls="gallery">Load more experience <span>+</span></button>
+        <p id="end" role="status" hidden>End of archive</p>
+      </div>
+      <template id="card">
+        <article>
+          <button type="button" aria-haspopup="dialog">
+            <span class="thumb"><img loading="lazy" alt=""></span>
+            <span class="summary">
+              <span><strong></strong><small></small></span>
+              <span class="view">View case <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+            </span>
+          </button>
+        </article>
+      </template>
+    </section>
+    <section id="activity" class="wrap activity" aria-labelledby="activity-title">
+      <div class="activity-intro">
+        <h2 id="activity-title">GitHub<br> activity<span>.</span></h2>
+        <a id="github-profile" target="_blank" rel="noopener noreferrer">
+          <img src="assets/icons/github.svg" alt="" width="21" height="21">
+          <span></span><svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
+      <div class="activity-panel">
+        <div class="activity-head">
+          <p><strong id="contributions"></strong> kontribusi</p>
+          <div class="switch" role="group" aria-label="Tampilan kontribusi">
+            <button aria-pressed="true" aria-controls="monthly">Bulanan</button>
+            <button aria-pressed="false" aria-controls="daily">Harian</button>
+          </div>
+        </div>
+        <div id="monthly" class="chart"></div>
+        <div id="daily" class="chart" hidden></div>
+        <div class="activity-meta">
+          <output id="activity-info"></output>
+          <a id="calendar-source" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </section>
+    <section id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="eyebrow">Contact</div>
+        <h2 id="contact-title">Let's talk<span>.</span></h2>
+        <p>Ingin berdiskusi tentang proyek atau mengajak saya berkolaborasi?</p>
+        <a id="email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+          <span></span>
+        </a>
+        <div class="channels"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <small>© <span id="year"></span> Fauzan Yusuf Habibie</small>
+    <a href="#home">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="case-title" data-lenis-prevent>
+    <button id="close" aria-label="Tutup studi kasus" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="detail">
+      <div class="thumb"><img alt=""></div>
+      <div class="case-body">
+        <small id="case-type"></small>
+        <h2 id="case-title"></h2>
+        <p id="problem"></p>
+        <p id="solution"></p>
+        <a class="pill" id="source"><span></span> <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
+

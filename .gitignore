@@ -1,0 +1,10 @@
+*.zip
+/desain-lama/
+/bandingkan.html
+/PANDUAN.md
+/assets/ilustrasi.md
+node_modules/
+.env
+.env.*
+Thumbs.db
+.DS_Store
