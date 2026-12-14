@@ -187,6 +187,17 @@ function highlight() {
   currentLink = next;
 }
 
+// Stack each letter over the next so its shadow falls on the neighbouring glyph.
+for (const line of document.querySelectorAll(".word > span")) {
+  const letters = Array.from(line.textContent);
+  line.replaceChildren(...letters.map((letter, index) => {
+    const glyph = document.createElement("i");
+    glyph.textContent = letter;
+    glyph.style.zIndex = letters.length - index;
+    return glyph;
+  }));
+}
+
 // Keep the two names centered at different widths, even across font swaps.
 function fitType() {
   const width = get(".poster").clientWidth;

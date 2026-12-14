@@ -1,5 +1,6 @@
 @font-face{font-family:Inter;src:url(assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Anton;src:url(assets/fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Plex;src:url(assets/fonts/ibm-plex-mono.woff2) format("woff2");font-weight:500;font-display:swap}
 
 :root{
@@ -76,18 +77,19 @@ nav a[aria-current]::before{content:"";position:absolute;left:-14px;top:calc(50%
   z-index:-1;
 }
 .word{
-  position:absolute;white-space:nowrap;text-transform:uppercase;font:400 26cqw/1 Anton,Impact,sans-serif;
-  letter-spacing:-.023em;left:50%;transform:translateX(-50%) scaleX(var(--stretch,1));
+  position:absolute;width:max-content;white-space:nowrap;text-transform:lowercase;font:880 29cqw/1 Montserrat,Inter,sans-serif;
+  left:50%;transform:translateX(-50%) scaleX(var(--stretch,1));overflow:clip;overflow-clip-margin:.12em;
 }
-.word span{display:block}
-.word{overflow:clip}
+.word span{display:flex;isolation:isolate}
+.word i{font-style:normal;text-shadow:.043em .025em .085em #000b}
+.word i+i{margin-left:-.105em}
 .reveal-pending:not(:focus-within){opacity:0}
 .channels a{transition:border-color .22s}
 @media (prefers-reduced-motion:no-preference){
   dialog[open]::backdrop{animation:dim .28s ease-out both}
   @keyframes dim{from{opacity:0}to{opacity:1}}
 }
-.surname{top:9%;color:var(--silver);opacity:.23}
+.surname{top:3.5%;font-size:30cqw;color:var(--silver);opacity:.28}
 .portrait{
   position:absolute;top:-34%;left:50%;transform:translateX(-43%);width:86%;height:auto;max-width:none;
   pointer-events:none;filter:grayscale(1) contrast(1.25) brightness(.9) drop-shadow(-3px 0 6px #0356c5cc);
@@ -95,7 +97,14 @@ nav a[aria-current]::before{content:"";position:absolute;left:-14px;top:calc(50%
 }
 .poster::after{content:"";position:absolute;inset:48% 9% 0;pointer-events:none;background:radial-gradient(ellipse 56% 45% at 50% 45%,#06141b99,transparent)}
 .given,.role{z-index:1}
-.given{top:47%;color:var(--paper);font-size:26.6cqw;filter:drop-shadow(0 4px 18px #06141b24)}
+.given{top:46%;color:#fff8ee}
+.type-frame{position:absolute;inset:47% 0 10%;z-index:1;pointer-events:none;color:#fff8ee;border:1px solid #fff8eeaa}
+.type-frame i{position:absolute;width:clamp(4px,.95cqw,10px);aspect-ratio:1;background:currentColor;translate:-50% -50%}
+.type-frame i::after{content:"";position:absolute;inset:18%;border-radius:50%;background:currentColor;translate:165% 165%}
+.type-frame i:nth-child(1){left:0;top:0}
+.type-frame i:nth-child(2){right:0;top:0;translate:50% -50%;scale:-1 1}
+.type-frame i:nth-child(3){left:0;bottom:0;translate:-50% 50%;scale:1 -1}
+.type-frame i:nth-child(4){right:0;bottom:0;translate:50% 50%;scale:-1 -1}
 .role{
   position:absolute;top:95%;width:100%;display:flex;align-items:center;justify-content:center;gap:22px;
   color:var(--paper);font:500 clamp(13px,1.75cqw,21px)/1.4 Plex,monospace;
@@ -278,8 +287,9 @@ dialog.vertical{width:min(94%,41dvh)}
   .poster{width:92vw;aspect-ratio:1.05}
   .portrait{width:125%;top:-36%}
   .poster::before{inset:-21% -28% -3%}
-  .surname{top:11%;font-size:35cqw}
-  .given{top:44%;font-size:34cqw}
+  .surname{top:5%;font-size:40cqw}
+  .given{top:43.5%;font-size:37cqw}
+  .type-frame{inset:43% 0 18%}
   .role{font-size:clamp(10px,2.7vw,14px);letter-spacing:.2em;gap:13px;top:87%}
   .role::before,.role::after{width:26px;height:1.5px}
   .scroll{writing-mode:horizontal-tb;gap:14px;font-size:10px;color:var(--silver);padding:15px;margin:20px 0 -12px}

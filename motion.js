@@ -69,9 +69,10 @@
 
   // The word wrappers mask the two lines as they slide into the poster.
   if (!reduced.matches && scrollY === 0 && !location.hash) {
-    play(".surname span", { y: ["85%", "0%"] }, { duration: .82, ease });
+    play(".surname span", { y: ["115%", "0%"] }, { duration: .82, ease });
     play(".portrait", { opacity: [0, 1] }, { duration: .72, ease, delay: .06 });
     play(".given span", { y: ["105%", "0%"] }, { duration: .86, delay: .12, ease });
+    play(".type-frame", { opacity: [0, 1] }, { duration: .5, delay: .5, ease });
     play(".role, .social-rail, .scroll", { opacity: [0, 1], y: [10, 0] },
       { duration: .55, ease, delay: stagger(.055, { startDelay: .32 }) });
   }
