@@ -18,4 +18,4 @@ Buka [index.html](index.html) di browser. Situs memakai HTML, CSS, JavaScript, L
 
 Grafik kontribusi memakai data dari [kalender GitHub](https://github.com/users/Conk999/contributions). Untuk memperbarui salinan data, jalankan `node update-github.mjs` dengan Node.js 20 atau lebih baru dan koneksi internet.
 
-Font Anton, Inter, dan IBM Plex Mono serta ikon dan pustaka JavaScript disertakan dengan lisensi di folder [assets](assets). Gambar Dynamic Notch berasal dari dokumentasi proyek. Pratinjau pencatat keuangan dan aplikasi restoran memakai data simulasi.
+Font Anton, Inter, dan IBM Plex Mono serta ikon dan pustaka JavaScript disertakan dengan lisensi di folder [assets](assets). Gambar Dynamic Notch berasal dari dokumentasi proyek. Pratinjau pencatat keuangan dan aplikasi restoran.
