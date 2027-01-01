@@ -43,6 +43,15 @@ const profil = {
 
 const proyek = [
   {
+    nama: "FIFA Matrix Lab",
+    kategori: "Analisis kompleksitas algoritma  /  JavaScript",
+    gambar: "assets/proyek/fifa-matrix-lab.png",
+    alt: "Dasbor FIFA Matrix Lab dengan grafik waktu eksekusi metode iteratif dan Strassen.",
+    masalah: "Apakah lebih sedikit perkalian selalu berarti program lebih cepat? Untuk tugas kelompok Analisis Kompleksitas Algoritma, kami menguji dua cara menghitung keunggulan antarklub lewat klub perantara berdasarkan rating pemain FIFA 23.",
+    solusi: "Kami membuat dasbor untuk membandingkan waktu eksekusi, menghitung jumlah operasi, dan memeriksa apakah hasil kedua metode sama. Pada simulasi 512 × 512, Strassen melakukan 57,2 juta perkalian, lebih sedikit dari 72,1 juta pada metode iteratif. Namun, median waktu iteratif hanya 78,6 ms, sedangkan Strassen membutuhkan 198,7 ms.",
+    url: "https://github.com/Conk999/FIFA-MATRIKS_AKA",
+  },
+  {
     nama: "Rex — Regex Engine",
     kategori: "Visualisasi automata  /  Go · WebAssembly",
     gambar: "assets/proyek/rex.webp",
@@ -100,7 +109,7 @@ const proyek = [
     gambar: "assets/proyek/portfolio.webp",
     alt: "Tampilan halaman utama portofolio Fauzan Yusuf Habibie",
     masalah: "Pengunjung perlu mengenal saya, menemukan proyek yang relevan, dan menghubungi saya dari perangkat apa pun.",
-    solusi: "Situs ini memadukan tipografi berlapis dan kartu biodata kontras. Galeri menampilkan proyek secara bertahap, dengan studi kasus yang bisa dibuka tanpa meninggalkan halaman. Font dan gambar disimpan secara lokal.",
+    solusi: "Situs ini memadukan tipografi berlapis dan kartu biodata kontras. Pengunjung bisa menggeser kartu proyek dan membuka studi kasus tanpa meninggalkan halaman. Font dan gambar disimpan secara lokal.",
     url: "#home",
   },
 ];

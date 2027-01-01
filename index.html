@@ -23,13 +23,13 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="profil.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="profil.js?v=3"></script>
   <script defer src="github.js"></script>
-  <script defer src="main.js?v=3"></script>
+  <script defer src="main.js?v=4"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/vendor/framer-motion-dom.js"></script>
-  <script defer src="motion.js?v=3"></script>
+  <script defer src="motion.js?v=4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -105,26 +105,24 @@
       </div>
       <ol id="timeline"></ol>
     </section>
-    <section id="project" class="wrap archive" tabindex="-1" aria-labelledby="archive-title">
-      <div class="heading">
+    <section id="project" class="wrap archive" tabindex="-1" aria-labelledby="archive-title" aria-roledescription="karusel">
+      <div class="carousel">
         <h2 id="archive-title">Archived works<span>.</span></h2>
-        <span class="counter"></span>
-      </div>
-      <div id="gallery"></div>
-      <div class="pagination">
-        <button class="pill" id="more" aria-controls="gallery">Load more experience <span>+</span></button>
-        <p id="end" role="status" hidden>End of archive</p>
+        <button id="previous" class="step" aria-controls="gallery" aria-label="Proyek sebelumnya"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div id="gallery"></div>
+        <button id="next" class="step" aria-controls="gallery" aria-label="Proyek berikutnya"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="summary" role="status" aria-atomic="true">
+          <span class="counter"></span>
+          <h3></h3>
+          <p></p>
+        </div>
+        <button class="view" aria-haspopup="dialog">View case <svg aria-hidden="true"><use href="#external"/></svg></button>
       </div>
       <template id="card">
-        <article>
-          <button type="button" aria-haspopup="dialog">
-            <span class="thumb"><img loading="lazy" alt=""></span>
-            <span class="summary">
-              <span><strong></strong><small></small></span>
-              <span class="view">View case <svg aria-hidden="true"><use href="#arrow"/></svg></span>
-            </span>
-          </button>
-        </article>
+        <button type="button" class="thumb">
+          <img loading="lazy" draggable="false" alt="">
+          <span class="demo-badge" hidden>Play demo <span></span></span>
+        </button>
       </template>
     </section>
     <section id="activity" class="wrap activity" aria-labelledby="activity-title">

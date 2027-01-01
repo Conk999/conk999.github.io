@@ -8,6 +8,7 @@ Saya mahasiswa Teknik Informatika di Telkom University yang berfokus pada pengem
 
 ## Proyek
 
+- [FIFA Matrix Lab](https://github.com/Conk999/FIFA-MATRIKS_AKA) adalah proyek tim untuk membandingkan perkalian matriks iteratif dan Strassen pada simulasi keunggulan antarklub FIFA 23.
 - [Rex — Regex Engine](https://github.com/Conk999/Regex-Engine) menjalankan mesin regex Go di browser dengan WebAssembly. [Coba visualisasi](https://conk999.github.io/Regex-Engine/) untuk mengikuti perpindahan antarstatus saat membaca setiap karakter.
 - [Tel-U Pseudocode](https://github.com/wildanpanjii/pseudotelyu) adalah ekstensi VS Code yang dikembangkan bersama tim. Saya berkontribusi pada pemeriksaan sintaks dan konversi berkas `.alg` ke Go.
 - [Dynamic Notch](https://github.com/Conk999/DynamicNotch-Windhawk) menyatukan kontrol media, audio, berkas, dan jadwal di Windows 11. Pilih **Play Demo** di [galeri proyek](https://conk999.github.io/#project) untuk menonton demo 41 detik.

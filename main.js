@@ -219,8 +219,9 @@ const dialog = get("dialog");
 const demo = get("#demo");
 const demoError = get(".demo-error");
 const gallery = get("#gallery");
-const more = get("#more");
-let displayed = 0;
+const summary = get(".summary");
+const viewCase = get(".view");
+let current = 0;
 
 function thumbnail(container, project) {
   const image = container.querySelector("img");
@@ -296,45 +297,80 @@ dialog.addEventListener("click", e => {
   if (e.target === dialog) closeCase();
 });
 
-function loadProjects(advanceFocus = false) {
-  const start = displayed;
-  const batchSize = displayed === 0 ? 4 : 2;
-  for (const project of proyek.slice(displayed, displayed + batchSize)) {
-    const card = get("#card").content.firstElementChild.cloneNode(true);
-    thumbnail(card.querySelector(".thumb"), project);
-    card.querySelector("strong").textContent = project.nama;
-    card.querySelector("small").textContent = project.kategori;
-    const button = card.querySelector("button");
-    button.setAttribute("aria-label", "View case — " + project.nama);
-    button.addEventListener("click", () => openCase(project));
-    if (project.demo) {
-      const launch = document.createElement("button");
-      launch.className = "demo-launch";
-      launch.setAttribute("aria-haspopup", "dialog");
-      launch.setAttribute("aria-label", "Putar demo " + project.nama + " · " + project.demo.durasi);
-      const badge = document.createElement("span");
-      badge.className = "demo-badge";
-      const duration = document.createElement("span");
-      duration.textContent = project.demo.durasi;
-      badge.append("Play demo", duration);
-      const image = card.querySelector(".thumb");
-      image.append(badge);
-      launch.append(image);
-      launch.addEventListener("click", () => openCase(project, true));
-      card.prepend(launch);
-    }
-    gallery.append(card);
-    displayed++;
+const cards = proyek.map((project, index) => {
+  const card = get("#card").content.firstElementChild.cloneNode(true);
+  thumbnail(card, project);
+  if (project.demo) {
+    card.querySelector(".demo-badge span").textContent = project.demo.durasi;
   }
-  setText(".counter", "[ " + String(displayed).padStart(2, "0") + " / " + String(proyek.length).padStart(2, "0") + " ]");
-  more.hidden = displayed >= proyek.length;
-  get("#end").hidden = !more.hidden;
-  if (advanceFocus) {
-    const added = Array.from(gallery.children).slice(start);
-    window.portfolioMotion?.projects(added);
-    added[0].querySelector("button").focus({ preventScroll: true });
+  card.addEventListener("click", event => {
+    if (swiped && event.detail) return;
+    if (index === current) openCase(project, Boolean(project.demo));
+    else selectProject(index);
+  });
+  gallery.append(card);
+  return card;
+});
+
+function selectProject(index) {
+  const count = cards.length;
+  const moveFocus = gallery.contains(document.activeElement);
+  current = (index + count) % count;
+  cards.forEach((card, i) => {
+    // Wrap the distance so the first and last projects are neighbours.
+    let offset = (i - current + count) % count;
+    if (offset > count / 2) offset -= count;
+    card.dataset.offset = offset;
+    card.tabIndex = offset ? -1 : 0;
+    card.inert = Math.abs(offset) > 2;
+    const project = proyek[i];
+    const action = offset ? "Pilih" : project.demo ? "Putar demo" : "View case";
+    card.setAttribute("aria-label", action + " — " + project.nama);
+    if (offset) card.removeAttribute("aria-haspopup");
+    else card.setAttribute("aria-haspopup", "dialog");
+    card.querySelector(".demo-badge").hidden = offset !== 0 || !project.demo;
+  });
+  if (moveFocus) cards[current].focus({ preventScroll: true });
+
+  const project = proyek[current];
+  setText(".counter", String(current + 1).padStart(2, "0") + " / " + String(count).padStart(2, "0"));
+  setText(".summary h3", project.nama);
+  setText(".summary p", project.kategori);
+  viewCase.setAttribute("aria-label", "View case — " + project.nama);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    summary.animate({ opacity: [0, 1], transform: ["translateY(8px)", "none"] },
+      { duration: 320, easing: "ease-out" });
   }
-  highlight();
 }
-more.addEventListener("click", () => loadProjects(true));
-loadProjects();
+
+get("#previous").addEventListener("click", () => selectProject(current - 1));
+get("#next").addEventListener("click", () => selectProject(current + 1));
+viewCase.addEventListener("click", () => openCase(proyek[current]));
+get("#project").addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowLeft") selectProject(current - 1);
+  else if (event.key === "ArrowRight") selectProject(current + 1);
+  else return;
+  event.preventDefault();
+});
+
+let dragStart;
+let swiped = false;
+gallery.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  swiped = false;
+  dragStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  event.target.setPointerCapture(event.pointerId);
+});
+gallery.addEventListener("pointercancel", () => { dragStart = null; });
+gallery.addEventListener("pointerup", event => {
+  if (dragStart?.id !== event.pointerId) return;
+  const dx = event.clientX - dragStart.x;
+  const dy = event.clientY - dragStart.y;
+  dragStart = null;
+  swiped = Math.abs(dx) > Math.max(36, Math.abs(dy));
+  if (swiped) selectProject(current + (dx < 0 ? 1 : -1));
+});
+
+selectProject(0);
+highlight();

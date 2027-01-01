@@ -88,7 +88,7 @@
     });
   }
   const all = selector => document.querySelectorAll(selector);
-  reveal(all(".bio h2, .heading, #contact-title"), 32);
+  reveal(all(".bio h2, .carousel, #contact-title"), 32);
   reveal(all(".bio dl, .bio-actions"), 18, .06);
   reveal(all(".story p"), 18, .07);
   reveal(all(".skill-group"), 20, .065);
@@ -138,23 +138,17 @@
     return () => { gesture(icon, { y: 0, scale: 1 }); };
   });
 
-  function projects(cards) {
-    reveal(cards, 30, .08);
-    interactive(cards.flatMap(card => Array.from(card.querySelectorAll("button"))), 4, .985);
-    for (const card of cards) {
-      const surface = card.querySelector(".thumb");
-      surface.addEventListener("pointermove", event => {
-        if (event.pointerType !== "mouse" || reduced.matches) return;
-        const rect = surface.getBoundingClientRect();
-        surface.style.setProperty("--spot-x", event.clientX - rect.left + "px");
-        surface.style.setProperty("--spot-y", event.clientY - rect.top + "px");
-        surface.classList.add("lit");
-      });
-      surface.addEventListener("pointerleave", () => surface.classList.remove("lit"));
-    }
-    lenis?.resize();
+  interactive(all(".step, .view"), 2, .95);
+  for (const surface of all("#gallery .thumb")) {
+    surface.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || reduced.matches || surface.dataset.offset !== "0") return;
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty("--spot-x", event.clientX - rect.left + "px");
+      surface.style.setProperty("--spot-y", event.clientY - rect.top + "px");
+      surface.classList.add("lit");
+    });
+    surface.addEventListener("pointerleave", () => surface.classList.remove("lit"));
   }
-  projects(Array.from(all("#gallery article")));
 
   let closing = false;
   function resume() {
@@ -162,7 +156,6 @@
   }
   modal.addEventListener("close", resume);
   window.portfolioMotion = {
-    projects,
     resume,
     menu() {
       play("nav a", { opacity: [0, 1], y: [-8, 0] }, { duration: .35, delay: stagger(.04), ease });
