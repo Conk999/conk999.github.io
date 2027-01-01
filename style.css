@@ -229,7 +229,8 @@ dialog.vertical{width:min(94%,41dvh)}
 .case-body h2{font-size:clamp(34px,4vw,49px);margin:14px 0 20px}
 .case-body p{color:var(--silver);line-height:1.7;font-size:15px}
 .case-body p+p{margin-top:13px}
-.case-body .pill{margin-top:26px}
+.case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+#live:not([hidden]) + #source:not(:hover){background:transparent;color:var(--paper);border:1px solid var(--steel)}
 @media(max-width:1100px){
   .paper{gap:6%;grid-template-columns:39% 1fr;padding:46px}
   .skill-group{display:block}

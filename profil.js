@@ -25,7 +25,7 @@ const profil = {
     {
       waktu: "Sekarang",
       judul: "Teknik Informatika · Telkom University",
-      catatan: "Di semester 3, saya mempelajari struktur data dengan C++ sambil mendalami pengembangan web fullstack dengan Go dan JavaScript."
+      catatan: "Saya membuat visualisasi automata di Rex dan ikut mengembangkan ekstensi VS Code yang mengubah pseudocode Tel-U menjadi kode Go."
     }
   ],
   keahlian: {
@@ -42,6 +42,25 @@ const profil = {
 };
 
 const proyek = [
+  {
+    nama: "Rex — Regex Engine",
+    kategori: "Visualisasi automata  /  Go · WebAssembly",
+    gambar: "assets/proyek/rex.webp",
+    alt: "Rex menyorot simpul q2 saat membaca karakter kelima dari aababb pada diagram DFA.",
+    masalah: "Mengapa pola (a|b)*abb menerima aababb tetapi menolak aababa? Saat belajar Teori Bahasa dan Automata, saya ingin melihat persis di langkah mana kedua masukan itu menempuh jalur berbeda.",
+    solusi: "Saya membuat Rex untuk mengubah pola regex menjadi diagram automata. Mesin Go berjalan di browser lewat WebAssembly. Pengguna bisa menelusuri jalur tiap karakter, membandingkan NFA dan DFA, serta mencoba contoh yang dihasilkan dari DFA minimal.",
+    live: "https://conk999.github.io/Regex-Engine/",
+    url: "https://github.com/Conk999/Regex-Engine",
+  },
+  {
+    nama: "Tel-U Pseudocode",
+    kategori: "Ekstensi VS Code  /  TypeScript · Go",
+    gambar: "assets/proyek/telu.webp",
+    alt: "Contoh konversi program Kuadrat dari berkas .alg ke Go. Masukan 7 menghasilkan 49.",
+    masalah: "Saat berlatih algoritma, mahasiswa perlu menulis ulang pseudocode Telkom University ke bahasa pemrograman untuk menguji hasilnya. Proses ini bisa mengubah logika program tanpa disadari.",
+    solusi: "Dalam tim pengembang ekstensi VS Code ini, saya mengerjakan pemeriksaan sintaks dan konversi berkas .alg ke Go. Misalnya, untuk menerjemahkan repeat-until, saya membuat perulangan Go yang menjalankan isi blok sebelum memeriksa kondisi berhenti.",
+    url: "https://github.com/wildanpanjii/pseudotelyu",
+  },
   {
     nama: "Dynamic Notch",
     kategori: "Windows 11 mod  /  C++ · Windhawk",

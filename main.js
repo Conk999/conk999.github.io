@@ -248,6 +248,10 @@ function openCase(project, playDemo = false) {
   setText("#case-title", project.nama);
   setText("#problem", project.masalah);
   setText("#solution", project.solusi);
+  const live = get("#live");
+  live.hidden = !project.live;
+  if (project.live) live.href = project.live;
+  else live.removeAttribute("href");
   const source = get("#source");
   const local = project.url.startsWith("#");
   source.href = project.url;
@@ -294,7 +298,8 @@ dialog.addEventListener("click", e => {
 
 function loadProjects(advanceFocus = false) {
   const start = displayed;
-  for (const project of proyek.slice(displayed, displayed + 2)) {
+  const batchSize = displayed === 0 ? 4 : 2;
+  for (const project of proyek.slice(displayed, displayed + batchSize)) {
     const card = get("#card").content.firstElementChild.cloneNode(true);
     thumbnail(card.querySelector(".thumb"), project);
     card.querySelector("strong").textContent = project.nama;

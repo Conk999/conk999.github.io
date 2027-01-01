@@ -23,10 +23,10 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="profil.js"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="profil.js?v=2"></script>
   <script defer src="github.js"></script>
-  <script defer src="main.js?v=2"></script>
+  <script defer src="main.js?v=3"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
   <script defer src="assets/vendor/framer-motion-dom.js"></script>
   <script defer src="motion.js?v=3"></script>
@@ -179,7 +179,10 @@
         <h2 id="case-title"></h2>
         <p id="problem"></p>
         <p id="solution"></p>
-        <a class="pill" id="source"><span></span> <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <div class="case-actions">
+          <a class="pill" id="live" target="_blank" rel="noopener noreferrer" hidden>Try live demo <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="pill" id="source"><span></span> <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
       </div>
     </div>
   </dialog>
