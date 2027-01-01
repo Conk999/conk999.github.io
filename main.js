@@ -12,7 +12,6 @@ if (profil.cv) {
   cv.href = profil.cv;
   cv.download = "CV-Fauzan-Yusuf-Habibie.pdf";
   cv.hidden = false;
-  get("#cv-pending").hidden = true;
 }
 setText("#intro", profil.intro);
 setText("#focus", profil.fokus);
@@ -60,7 +59,7 @@ for (const [category, skills] of Object.entries(profil.keahlian)) {
   group.append(heading, list);
   get("#skills").append(group);
 }
-const phrases = ["Clean code", "Scalable systems", "Fullstack development", "Problem solving"];
+const phrases = ["Go & WebAssembly", "Visualisasi automata", "Aplikasi Windows", "Otomasi transaksi", "Struktur data"];
 for (const phrase of [...phrases, ...phrases]) {
   const span = document.createElement("span");
   span.textContent = phrase;
@@ -169,10 +168,29 @@ buildActivity(github);
 const header = get("header");
 const menu = get("#menu");
 const navLinks = Array.from(document.querySelectorAll("nav a"));
+const nav = get("#navigation");
+const navLight = get(".nav-light");
+let currentLink = get("nav [aria-current]");
+function pointTo(link) {
+  if (!link.offsetWidth) return;
+  navLight.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
+  navLight.style.width = link.offsetWidth + "px";
+  navLight.style.height = link.offsetHeight + "px";
+}
+for (const link of navLinks) {
+  link.addEventListener("pointerenter", () => pointTo(link));
+  link.addEventListener("focus", () => pointTo(link));
+}
+nav.addEventListener("pointerleave", () => pointTo(currentLink));
+nav.addEventListener("focusout", () => pointTo(currentLink));
+new ResizeObserver(() => pointTo(currentLink)).observe(nav);
 function showMenu(open) {
   header.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
-  if (open) window.portfolioMotion?.menu();
+  if (open) {
+    pointTo(currentLink);
+    window.portfolioMotion?.menu();
+  }
 }
 menu.addEventListener("click", e => {
   const open = !header.classList.contains("open");
@@ -192,19 +210,37 @@ header.addEventListener("focusout", e => {
   if (e.relatedTarget && !header.contains(e.relatedTarget)) showMenu(false);
 });
 
-const sections = navLinks.map(link => get(link.hash));
-let currentLink = get("nav [aria-current]");
+const clock = get("#bandung-time");
+const localTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit"
+});
+function tick() {
+  clock.textContent = localTime.format(new Date()) + " WIB";
+  setTimeout(tick, 60000 - Date.now() % 60000);
+}
+tick();
+
+const sections = Array.from(document.querySelectorAll("main section"));
+const navTargets = navLinks.map(link => sections.indexOf(get(link.hash)));
+const segments = sections.slice(1).map(() => get(".segments").appendChild(document.createElement("i")));
+let activeSection = -1;
 function highlight() {
   header.classList.toggle("scrolled", scrollY > 18);
   const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
   const line = Math.min(innerHeight * .38, 300);
   const index = bottom ? sections.length - 1 :
     sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
-  const next = navLinks[Math.max(index, 0)];
+  if (index === activeSection) return;
+  activeSection = index;
+  const page = Math.max(1, index);
+  setText("#section-name", sections[page].id === "activity" ? "GitHub" : sections[page].id);
+  segments.forEach((segment, i) => segment.classList.toggle("on", i < page));
+  const next = navLinks[navTargets.findLastIndex(target => target <= index)] || navLinks[0];
   if (currentLink === next) return;
   currentLink.removeAttribute("aria-current");
   next.setAttribute("aria-current", "location");
   currentLink = next;
+  pointTo(next);
 }
 
 // Stack each letter over the next so its shadow falls on the neighbouring glyph.
@@ -218,12 +254,10 @@ for (const line of document.querySelectorAll(".word > span")) {
   }));
 }
 
-// Keep the two names centered at different widths, even across font swaps.
+// Fit the glyphs inside each responsive name box, including after font swaps.
 function fitType() {
-  const width = get(".poster").clientWidth;
-  for (const word of document.querySelectorAll(".word")) {
-    const target = word.classList.contains("surname") ? 1 : .93;
-    word.style.setProperty("--stretch", target * width / word.offsetWidth);
+  for (const line of document.querySelectorAll(".word > span")) {
+    line.parentElement.style.setProperty("--fit", line.parentElement.clientWidth / line.offsetWidth);
   }
 }
 window.addEventListener("scroll", highlight, { passive: true });
@@ -368,6 +402,7 @@ function selectProject(index) {
   setText(".counter", String(current + 1).padStart(2, "0") + " / " + String(count).padStart(2, "0"));
   setText(".summary h3", project.nama);
   setText(".summary p", project.kategori);
+  setText(".project-note", project.ringkasan);
   viewCase.setAttribute("aria-label", "View case — " + project.nama);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     summary.animate({ opacity: [0, 1], transform: ["translateY(8px)", "none"] },

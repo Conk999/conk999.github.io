@@ -3,7 +3,87 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const modal = document.querySelector("dialog");
   const poster = document.querySelector(".poster");
-  const layers = [poster.querySelector(".surname"), poster.querySelector(".portrait")];
+  const layers = [poster.querySelector(".given"), poster.querySelector(".portrait")];
+  const studio = document.querySelector(".studio");
+  const light = document.querySelector(".spotlight");
+  function dim() {
+    light.classList.remove("lit");
+  }
+  document.addEventListener("pointermove", event => {
+    if (reduced.matches || event.pointerType === "touch") return dim();
+    light.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
+    light.classList.add("lit");
+  });
+  document.documentElement.addEventListener("pointerleave", dim);
+  window.addEventListener("blur", dim);
+  reduced.addEventListener("change", dim);
+
+  // Reveal a blue copy of the fitted letters through a round SVG brush.
+  // Both layers use the same font, spacing and scale, even after a resize.
+  function enableInk(word, index) {
+    const line = word.querySelector("span");
+    const mask = document.createElementNS("http://www.w3.org/2000/svg", "mask");
+    mask.id = "name-ink-" + index;
+    document.querySelector(".symbols").append(mask);
+    const ink = document.createElement("div");
+    ink.className = "ink";
+    ink.style.mask = `url(#${mask.id})`;
+    for (const letter of line.children) ink.append(letter.cloneNode(true));
+
+    let stroke, previous, started;
+    function lift() {
+      previous = stroke = null;
+    }
+    function clear() {
+      lift();
+      mask.replaceChildren();
+      ink.remove();
+    }
+    word.addEventListener("pointermove", event => {
+      if (reduced.matches || event.pointerType === "touch") return;
+      const box = line.getBoundingClientRect();
+      const x = (event.clientX - box.left) * line.offsetWidth / box.width;
+      const y = event.clientY - box.top;
+      const point = x.toFixed(1) + " " + y.toFixed(1);
+      if (!stroke || event.timeStamp - started > 180) {
+        started = event.timeStamp;
+        stroke = document.createElementNS(mask.namespaceURI, "path");
+        stroke.setAttribute("fill", "none");
+        stroke.setAttribute("stroke", "white");
+        stroke.setAttribute("stroke-width", Math.max(22, box.height * .22));
+        stroke.setAttribute("stroke-linecap", "round");
+        stroke.setAttribute("stroke-linejoin", "round");
+        stroke.setAttribute("d", "M" + (previous || point));
+        mask.append(stroke);
+        if (!ink.isConnected) word.append(ink);
+        const segment = stroke;
+        segment.animate([{ opacity: 1 }, { opacity: 0 }], {
+          delay: 800, duration: 850, easing: "ease-in-out", fill: "forwards"
+        }).onfinish = () => {
+          segment.remove();
+          if (!mask.childElementCount) {
+            ink.remove();
+            lift();
+          }
+        };
+      }
+      stroke.setAttribute("d", stroke.getAttribute("d") + "L" + point);
+      previous = point;
+    });
+    word.addEventListener("pointerleave", lift);
+    window.addEventListener("resize", clear);
+    reduced.addEventListener("change", clear);
+  }
+  poster.querySelectorAll(".word").forEach(enableInk);
+
+  // Native modal dialogs paint above the document, including fixed elements.
+  modal.addEventListener("close", () => document.body.prepend(light));
+  if (studio && "IntersectionObserver" in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      studio.classList.toggle("paused", !entry.isIntersecting);
+    });
+    visibility.observe(studio);
+  }
   let lenis;
   let homeHeight = 0;
   let previousDepth = -1;
@@ -143,16 +223,6 @@
   });
 
   interactive(all(".step, .view"), 2, .95);
-  for (const surface of all("#gallery .thumb")) {
-    surface.addEventListener("pointermove", event => {
-      if (event.pointerType !== "mouse" || reduced.matches || surface.dataset.offset !== "0") return;
-      const rect = surface.getBoundingClientRect();
-      surface.style.setProperty("--spot-x", event.clientX - rect.left + "px");
-      surface.style.setProperty("--spot-y", event.clientY - rect.top + "px");
-      surface.classList.add("lit");
-    });
-    surface.addEventListener("pointerleave", () => surface.classList.remove("lit"));
-  }
 
   let closing = false;
   function resume() {
@@ -166,7 +236,12 @@
     },
     openDialog() {
       lenis?.stop();
-      play(modal, { opacity: [0, 1], y: [22, 0], scale: [.975, 1] }, { duration: .4, ease });
+      const opening = play(modal, { opacity: [0, 1], y: [22, 0], scale: [.975, 1] }, { duration: .4, ease });
+      Promise.resolve(opening).then(() => {
+        if (!modal.open) return;
+        modal.style.removeProperty("transform");
+        modal.append(light);
+      });
     },
     async closeDialog() {
       if (closing) return;
@@ -184,7 +259,6 @@
   reduced.addEventListener("change", () => {
     if (!reduced.matches) return;
     active.forEach(animation => animation.complete());
-    all(".thumb.lit").forEach(surface => surface.classList.remove("lit"));
     gestures.forEach(element => animate(element, { y: 0, scale: 1 }, { duration: 0 }));
     gestures.clear();
     all(".reveal-pending").forEach(item => item.classList.remove("reveal-pending"));

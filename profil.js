@@ -44,6 +44,7 @@ const profil = {
 const proyek = [
   {
     nama: "FIFA Matrix Lab",
+    ringkasan: "Pada matriks 512 × 512, metode iteratif lebih cepat meski Strassen memakai lebih sedikit perkalian.",
     kategori: "Analisis kompleksitas algoritma  /  JavaScript",
     gambar: "assets/proyek/fifa-matrix-lab.webp",
     alt: "Dasbor FIFA Matrix Lab dengan grafik waktu eksekusi metode iteratif dan Strassen.",
@@ -53,6 +54,7 @@ const proyek = [
   },
   {
     nama: "Rex — Regex Engine",
+    ringkasan: "Ikuti jalur tiap karakter untuk melihat kenapa pola (a|b)*abb menerima aababb dan menolak aababa.",
     kategori: "Visualisasi automata  /  Go · WebAssembly",
     gambar: "assets/proyek/rex.webp",
     alt: "Rex menyorot simpul q2 saat membaca karakter kelima dari aababb pada diagram DFA.",
@@ -63,6 +65,7 @@ const proyek = [
   },
   {
     nama: "Tel-U Pseudocode",
+    ringkasan: "Saya mengerjakan pemeriksaan sintaks dan penerjemahan berkas .alg ke Go langsung di VS Code.",
     kategori: "Ekstensi VS Code  /  TypeScript · Go",
     gambar: "assets/proyek/telu.webp",
     alt: "Contoh konversi program Kuadrat dari berkas .alg ke Go. Masukan 7 menghasilkan 49.",
@@ -72,6 +75,7 @@ const proyek = [
   },
   {
     nama: "Dynamic Notch",
+    ringkasan: "Ganti lagu, pilih mikrofon, dan cek agenda dari satu panel di bagian atas layar Windows.",
     kategori: "Windows 11 mod  /  C++ · Windhawk",
     gambar: "assets/proyek/dynamic-notch.webp",
     demo: {
@@ -87,6 +91,7 @@ const proyek = [
   },
   {
     nama: "Personal Finance Tracker",
+    ringkasan: "Notifikasi bank dari Gmail dan catatan tunai dari Telegram masuk ke satu laporan di Google Sheets.",
     kategori: "Automation  /  JavaScript · Apps Script",
     gambar: "assets/proyek/finance.webp",
     alt: "Simulasi ringkasan transaksi dan notifikasi Telegram dengan data contoh",
@@ -96,6 +101,7 @@ const proyek = [
   },
   {
     nama: "Menu & Bahan Baku",
+    ringkasan: "Satu bahan bisa dipakai di banyak resep. Aplikasi ini memetakan hubungan menu dengan stok dapur.",
     kategori: "Dalam pengembangan  /  C++ · Struktur Data",
     gambar: "assets/proyek/menu.webp",
     alt: "Simulasi aplikasi terminal untuk mengelola menu dan stok restoran",
@@ -105,11 +111,12 @@ const proyek = [
   },
   {
     nama: "Personal Portfolio",
+    ringkasan: "Portofolio interaktif dengan latar studio pixel art, sapuan biru pada nama, dan galeri proyek yang bisa digeser.",
     kategori: "Web development  /  HTML · CSS · JavaScript",
-    gambar: "assets/proyek/portfolio.webp",
-    alt: "Tampilan halaman utama portofolio Fauzan Yusuf Habibie",
+    gambar: "assets/proyek/portfolio.webp?v=2",
+    alt: "Beranda Fauzan Yusuf Habibie dengan foto jas Telkom University dan latar studio pixel art",
     masalah: "Pengunjung perlu mengenal saya, menemukan proyek yang relevan, dan menghubungi saya dari perangkat apa pun.",
-    solusi: "Situs ini memadukan tipografi berlapis dan kartu biodata kontras. Pengunjung bisa menggeser kartu proyek dan membuka studi kasus tanpa meninggalkan halaman. Font dan gambar disimpan secara lokal.",
+    solusi: "Beranda memadukan foto, tipografi berlapis, dan latar studio pixel art yang bergerak. Pengunjung bisa menggeser galeri untuk membuka studi kasus. Gambar galeri dimuat saat mendekati layar, dan situs mengikuti pengaturan pengurangan gerakan perangkat.",
     url: "#home",
   },
 ];

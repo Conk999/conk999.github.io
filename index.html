@@ -21,16 +21,17 @@
   <meta property="og:image:alt" content="Fauzan Yusuf Habibie — Fullstack Developer">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="preload" href="assets/fonts/montserrat-hero.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fauzan.avif" as="image" type="image/avif" fetchpriority="high">
-  <script defer src="profil.js?v=4"></script>
-  <script defer src="github.js"></script>
-  <script defer src="main.js?v=5"></script>
+  <link rel="preload" href="assets/fauzan-snapedit.avif" as="image" type="image/avif" fetchpriority="high">
+  <script defer src="profil.js?v=6"></script>
+  <script defer src="github.js?v=196"></script>
+  <script defer src="main.js?v=8"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
-  <script defer src="motion.js?v=5"></script>
+  <script defer src="motion.js?v=11"></script>
 </head>
 <body>
+  <div class="spotlight" aria-hidden="true"></div>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
@@ -45,6 +46,7 @@
     <div class="wrap nav-bar">
       <a class="logo" href="#home" aria-label="Fauzan Yusuf Habibie — Beranda"><img src="assets/mark.svg" alt="FYH" width="77" height="28"></a>
       <nav aria-label="Navigasi utama" id="navigation">
+        <span class="nav-light" aria-hidden="true"></span>
         <a href="#home" aria-current="location">Home</a>
         <a href="#about">About</a>
         <a href="#project">Project</a>
@@ -56,21 +58,94 @@
   </header>
   <main>
     <section id="home" tabindex="-1" aria-label="Beranda">
+      <div class="studio" aria-hidden="true">
+        <div class="studio-scene">
+          <img src="assets/studio.webp" width="1344" height="756" alt="" decoding="async">
+          <!-- All the highlights share the original artwork's pixel coordinates. -->
+          <svg viewBox="0 0 1344 756" shape-rendering="crispEdges">
+            <defs>
+              <path id="spark" d="M-1 -5h2v4h4v2h-4v4h-2v-4h-4v-2h4z"/>
+              <radialGradient id="led-light">
+                <stop stop-color="#94e9ff"/>
+                <stop offset=".22" stop-color="#409bff" stop-opacity=".7"/>
+                <stop offset="1" stop-color="#0367ff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="studio-sky">
+              <use href="#spark" x="469" y="309"/>
+              <use href="#spark" x="597" y="258"/>
+              <use href="#spark" x="716" y="292"/>
+              <path d="M427 430h9v3h-9zM573 453h4v3h-4zM692 438h6v3h-6z"/>
+              <path d="M444 459h9v3h-9zM561 471h4v3h-4zM712 459h7v3h-7z"/>
+            </g>
+            <path class="studio-meteor" d="M693 237h5v4h-5zM698 234h6v3h-6zM704 231h6v2h-6zM712 227h4v2h-4zM720 223h2v2h-2z"/>
+            <g class="studio-leds">
+              <path d="M290 450h3v3h-3zM323 450h3v3h-3zM1074 296h3v3h-3zM1090 296h3v3h-3zM1250 484h4v3h-4z"/>
+              <path d="M297 450h3v3h-3zM336 450h3v3h-3zM1082 296h3v3h-3zM1284 485h3v3h-3z"/>
+              <path d="M1196 226h14v3h-14zM1196 240h14v3h-14zM1061 549h3v2h-3z"/>
+              <circle cx="1132" cy="265" r="22" fill="url(#led-light)"/>
+            </g>
+            <path class="studio-terminal" d="M961 521h6v3h-6z"/>
+            <g class="studio-network">
+              <path d="M1202 426H1156L1124 478L1155 504L1188 489L1210 457L1228 442"/>
+              <path d="M1175 523L1155 504L1172 457H1210L1228 477L1217 518"/>
+            </g>
+            <path class="studio-keys" d="M856 605L973 622L1010 609"/>
+            <g class="studio-steam">
+              <path d="M786 541v-6h4v-6h-4v-6h-3v-6h4v-6"/>
+              <path d="M799 543v-5h4v-6h-3v-5h-3v-6"/>
+            </g>
+            <g class="studio-dust">
+              <path d="M85 325h3v3h-3zM253 626h4v4h-4zM1034 314h3v3h-3zM1249 608h3v3h-3z"/>
+              <path d="M175 462h4v4h-4zM341 258h3v3h-3zM893 464h3v3h-3zM1180 221h4v4h-4z"/>
+              <path d="M56 568h3v3h-3zM304 395h3v3h-3zM1098 642h4v4h-4zM1307 380h3v3h-3z"/>
+            </g>
+          </svg>
+        </div>
+      </div>
       <div class="wrap stage">
         <aside class="social-rail" aria-label="Media sosial"></aside>
         <div class="poster">
           <h1 class="sr-only">Fauzan Yusuf Habibie</h1>
-          <div aria-hidden="true" class="word surname"><span>Habibie</span></div>
-          <picture>
-            <source type="image/avif" srcset="assets/fauzan.avif">
-            <img class="portrait" src="assets/fauzan.webp" width="1024" height="1535" alt="Fauzan Yusuf Habibie mengenakan kacamata hitam dan kemeja putih" fetchpriority="high">
-          </picture>
           <div aria-hidden="true" class="word given"><span>Fauzan</span></div>
+          <picture class="portrait">
+            <source type="image/avif" srcset="assets/fauzan-snapedit.avif">
+            <img src="assets/fauzan-snapedit.jpg" width="853" height="1280" alt="Fauzan Yusuf Habibie mengenakan jas almamater Telkom University" fetchpriority="high">
+          </picture>
+          <div aria-hidden="true" class="word surname"><span>Habibie</span></div>
           <p class="role">Fullstack Developer</p>
         </div>
         <a class="scroll" href="#about">Scroll down <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
+    <div class="workspace">
+    <div class="margins" aria-hidden="true">
+      <div class="city">
+        <svg viewBox="0 0 88 54" shape-rendering="crispEdges">
+          <!-- Bandung skyline and the tiered roof of Gedung Sate -->
+          <path fill="#245484" d="M0 47V35h5v-5h6v6h6v-8h9v19h38V32h6v-7h7v15h4v-9h5v16z"/>
+          <path fill="#347aca" d="M4 46h80v4H4zM12 44V34h20v-4h4v-8h16v8h4v4h20v10z"/>
+          <path fill="#96d7ff" d="M43 4h2v11h-2zM40 13h8v2h4v2h3v2H33v-2h3v-2h4zM36 21h16v2h5v2H31v-2h5zM31 28h26v2H31zM10 33h22v2H10zM56 33h22v2H56zM28 37h5v8h-5zM55 37h5v8h-5z"/>
+          <path fill="#0b243e" d="M38 46V35h2v-2h8v2h2v11zM15 37h3v5h-3zM21 37h3v5h-3zM64 37h3v5h-3zM70 37h3v5h-3zM39 25h3v3h-3zM46 25h3v3h-3z"/>
+          <path fill="#f6cb86" d="M42 38h4v8h-4zM43 2h2v3h-2zM6 34h2v3H6zM72 27h2v3h-2z"/>
+          <path class="sparkle" fill="#bcf1ff" d="M16 9h2v3h3v2h-3v3h-2v-3h-3v-2h3zM65 7h2v2h-2zM78 17h2v2h-2zM4 21h2v2H4z"/>
+        </svg>
+        Bandung
+        <time id="bandung-time"></time>
+      </div>
+      <div class="terminal">
+        <svg viewBox="0 0 72 56" shape-rendering="crispEdges">
+          <path fill="#275992" d="M9 4h54v3h3v32h-3v3H42v5h9v3H21v-3h9v-5H9v-3H6V7h3z"/>
+          <path fill="#84c9ff" d="M9 3h54v3H9zM6 6h3v30H6zM9 36h54v4H9zM27 47h18v2H27zM15 52h42v2H15z"/>
+          <path fill="#0a2139" d="M12 9h48v24H12z"/>
+          <path fill="#ffd28a" d="M54 37h5v2h-5z"/>
+          <path fill="#6bc5ff" d="M18 14h4v3h4v3h4v3h-4v3h-4v3h-4v-4h4v-2h3v-3h-3v-2h-4z"/>
+          <path class="cursor" fill="#c0f4ff" d="M34 26h14v3H34z"/>
+        </svg>
+        <span id="section-name">About</span>
+        <div class="segments"></div>
+      </div>
+    </div>
     <section id="about" class="wrap paper" tabindex="-1" aria-labelledby="about-title">
       <div class="bio">
         <h2 id="about-title">About me<span>.</span></h2>
@@ -82,7 +157,6 @@
         </dl>
         <div class="bio-actions">
           <a class="pill dark" id="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
-          <span id="cv-pending">CV menyusul</span>
           <a class="pill dark" id="cv" hidden>Download CV <svg aria-hidden="true"><use href="#download"/></svg></a>
         </div>
       </div>
@@ -117,6 +191,7 @@
           <span class="counter"></span>
           <h3></h3>
           <p></p>
+          <p class="project-note"></p>
         </div>
         <button class="view" aria-haspopup="dialog">View case <svg aria-hidden="true"><use href="#external"/></svg></button>
       </div>
@@ -163,6 +238,7 @@
         <div class="channels"></div>
       </div>
     </section>
+    </div>
   </main>
   <footer class="wrap">
     <small>© <span id="year"></span> Fauzan Yusuf Habibie</small>
