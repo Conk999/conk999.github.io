@@ -4,7 +4,13 @@
 
 Saya mahasiswa Teknik Informatika di Telkom University yang berfokus pada pengembangan web fullstack. Di sini saya membagikan perjalanan belajar dan studi kasus proyek saya.
 
-[![Pratinjau portofolio Fauzan Yusuf Habibie](assets/share.png)](https://conk999.github.io/)
+[![Beranda portofolio Fauzan Yusuf Habibie dengan latar studio pixel art](assets/proyek/portfolio.webp)](https://conk999.github.io/)
+
+## Isi portofolio
+
+- Beranda dengan studio pixel art animasi, jam Bandung (WIB), dan efek sapuan biru pada nama saat kursor melintas.
+- [Archived Works](https://conk999.github.io/#project) menampilkan tujuh proyek dalam galeri yang bisa digeser. Setiap kartu membuka detail proyek.
+- [GitHub Activity](https://conk999.github.io/#activity) menampilkan kontribusi dalam tampilan bulanan dan harian.
 
 ## Proyek
 
@@ -14,11 +20,12 @@ Saya mahasiswa Teknik Informatika di Telkom University yang berfokus pada pengem
 - [Dynamic Notch](https://github.com/Conk999/DynamicNotch-Windhawk) menyatukan kontrol media, audio, berkas, dan jadwal di Windows 11. Pilih **Play Demo** di [galeri proyek](https://conk999.github.io/#project) untuk menonton demo 41 detik.
 - [Personal Finance Tracker](https://github.com/Conk999/Personal-Finance-Tracker) menghubungkan Gmail, Google Sheets, dan Telegram untuk mencatat transaksi.
 - [Menu & Bahan Baku Restoran](https://github.com/Conk999/Tubes-STD-Menu-Bahan-Baku-Restoran) adalah proyek mata kuliah Struktur Data dengan C++ yang masih dalam pengembangan.
+- [Personal Portfolio](https://conk999.github.io/) adalah situs di repositori ini. Situs menyesuaikan tata letak untuk desktop dan ponsel serta mengikuti pengaturan pengurangan gerakan pada perangkat.
 
 ## Menjalankan situs
 
 Buka [index.html](index.html) di browser. Situs memakai HTML, CSS, JavaScript, Lenis, dan Framer Motion versi DOM. Aset tersedia secara lokal sehingga tidak diperlukan proses build.
 
-Grafik kontribusi memakai data dari [kalender GitHub](https://github.com/users/Conk999/contributions). Untuk memperbarui salinan data, jalankan `node update-github.mjs` dengan Node.js 20 atau lebih baru dan koneksi internet.
+Untuk memperbarui grafik kontribusi dari [kalender GitHub](https://github.com/users/Conk999/contributions), jalankan `node update-github.mjs` dengan Node.js 20 atau lebih baru dan koneksi internet. Skrip menyimpan data ke [github.js](github.js).
 
 Font Montserrat, Anton, Inter, dan IBM Plex Mono serta ikon dan pustaka JavaScript disertakan dengan lisensi di folder [assets](assets). Pratinjau Dynamic Notch diambil dari video demo proyek. Video tersedia dalam format horizontal untuk desktop dan vertikal untuk ponsel.
