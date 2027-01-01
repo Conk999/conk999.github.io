@@ -45,7 +45,7 @@ const proyek = [
   {
     nama: "FIFA Matrix Lab",
     kategori: "Analisis kompleksitas algoritma  /  JavaScript",
-    gambar: "assets/proyek/fifa-matrix-lab.png",
+    gambar: "assets/proyek/fifa-matrix-lab.webp",
     alt: "Dasbor FIFA Matrix Lab dengan grafik waktu eksekusi metode iteratif dan Strassen.",
     masalah: "Apakah lebih sedikit perkalian selalu berarti program lebih cepat? Untuk tugas kelompok Analisis Kompleksitas Algoritma, kami menguji dua cara menghitung keunggulan antarklub lewat klub perantara berdasarkan rating pemain FIFA 23.",
     solusi: "Kami membuat dasbor untuk membandingkan waktu eksekusi, menghitung jumlah operasi, dan memeriksa apakah hasil kedua metode sama. Pada simulasi 512 × 512, Strassen melakukan 57,2 juta perkalian, lebih sedikit dari 72,1 juta pada metode iteratif. Namun, median waktu iteratif hanya 78,6 ms, sedangkan Strassen membutuhkan 198,7 ms.",

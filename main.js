@@ -27,6 +27,8 @@ function icon(name) {
     return svg;
   }
   const img = new Image();
+  img.loading = "lazy";
+  img.fetchPriority = "low";
   img.src = "assets/icons/" + name + ".svg";
   img.alt = "";
   return img;
@@ -85,8 +87,12 @@ for (let i = 0; i < 35; i++) {
 }
 
 function buildActivity(data) {
-  const dateText = (date, options) => new Date(date).toLocaleDateString("id-ID", { ...options, timeZone: "UTC" });
-  const fullDate = { day: "numeric", month: "short", year: "numeric" };
+  const formatter = options => new Intl.DateTimeFormat("id-ID", { ...options, timeZone: "UTC" });
+  const fullDate = formatter({ day: "numeric", month: "short", year: "numeric" });
+  const fullMonth = formatter({ month: "long", year: "numeric" });
+  const shortMonth = formatter({ month: "short" });
+  const start = Date.parse(data.start);
+  const end = Date.parse(data.end);
   const months = new Map();
   const calendar = get("#daily");
   const counts = Object.values(data.contributions);
@@ -97,7 +103,7 @@ function buildActivity(data) {
   setText("#github-profile span", "@" + data.username);
   get("#github-profile").href = profil.sosial.GitHub;
   get("#calendar-source").href = "https://github.com/users/" + data.username + "/contributions";
-  setText("#calendar-source", dateText(data.start, fullDate) + " – " + dateText(data.end, fullDate));
+  setText("#calendar-source", fullDate.format(start) + " – " + fullDate.format(end));
 
   function chartPoint(count, period, active = true) {
     const point = document.createElement(active ? "button" : "span");
@@ -111,25 +117,36 @@ function buildActivity(data) {
     }
     return point;
   }
-  // A GitHub year can span parts of 13 different calendar months.
-  for (let time = Date.parse(data.start); time <= Date.parse(data.end); time += 86400000) {
-    const iso = new Date(time).toISOString().slice(0, 10);
-    const count = data.contributions[iso] || 0;
-    const key = iso.slice(0, 7);
-    months.set(key, (months.get(key) || 0) + count);
-    const day = chartPoint(count, dateText(time, fullDate), count > 0);
-    if (count) day.style.setProperty("--intensity", .45 + .55 * count / maxDaily);
-    calendar.append(day);
+  function buildDaily() {
+    const days = document.createDocumentFragment();
+    for (let time = start; time <= end; time += 86400000) {
+      const count = data.contributions[new Date(time).toISOString().slice(0, 10)] || 0;
+      const day = chartPoint(count, fullDate.format(time), count > 0);
+      if (count) day.style.setProperty("--intensity", .45 + .55 * count / maxDaily);
+      days.append(day);
+    }
+    calendar.append(days);
+  }
+  // Preserve empty months without constructing every day at startup.
+  const cursor = new Date(start);
+  cursor.setUTCDate(1);
+  while (cursor <= end) {
+    months.set(cursor.toISOString().slice(0, 7), 0);
+    cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+  }
+  for (const [date, count] of Object.entries(data.contributions)) {
+    const key = date.slice(0, 7);
+    if (months.has(key)) months.set(key, months.get(key) + count);
   }
   const maxMonth = Math.max(1, ...months.values());
   for (const [month, count] of months) {
-    const date = month + "-01";
-    const bar = chartPoint(count, dateText(date, { month: "long", year: "numeric" }));
+    const date = Date.parse(month + "-01");
+    const bar = chartPoint(count, fullMonth.format(date));
     bar.style.setProperty("--amount", count / maxMonth);
     const total = document.createElement("b");
     total.textContent = count || "";
     const label = document.createElement("span");
-    label.textContent = dateText(date, { month: "short" });
+    label.textContent = shortMonth.format(date);
     bar.append(total, label);
     get("#monthly").append(bar);
   }
@@ -140,7 +157,10 @@ function buildActivity(data) {
         document.getElementById(choice.getAttribute("aria-controls")).hidden = choice !== button;
       }
       setText("#activity-info", defaultInfo);
-      if (!calendar.hidden) calendar.scrollLeft = calendar.scrollWidth;
+      if (!calendar.hidden) {
+        if (!calendar.childElementCount) buildDaily();
+        calendar.scrollLeft = calendar.scrollWidth;
+      }
     });
   }
 }
@@ -299,7 +319,6 @@ dialog.addEventListener("click", e => {
 
 const cards = proyek.map((project, index) => {
   const card = get("#card").content.firstElementChild.cloneNode(true);
-  thumbnail(card, project);
   if (project.demo) {
     card.querySelector(".demo-badge span").textContent = project.demo.durasi;
   }
@@ -311,6 +330,18 @@ const cards = proyek.map((project, index) => {
   gallery.append(card);
   return card;
 });
+
+// Start with the centre image and visible neighbours as the archive approaches.
+let galleryReady = false;
+function loadVisibleCards() {
+  cards.forEach((card, index) => {
+    if (card.inert) return;
+    const image = card.querySelector("img");
+    image.fetchPriority = index === current ? "high" : "low";
+    if (!image.hasAttribute("src")) thumbnail(card, proyek[index]);
+  });
+  galleryReady = true;
+}
 
 function selectProject(index) {
   const count = cards.length;
@@ -330,6 +361,7 @@ function selectProject(index) {
     else card.setAttribute("aria-haspopup", "dialog");
     card.querySelector(".demo-badge").hidden = offset !== 0 || !project.demo;
   });
+  if (galleryReady) loadVisibleCards();
   if (moveFocus) cards[current].focus({ preventScroll: true });
 
   const project = proyek[current];
@@ -373,4 +405,14 @@ gallery.addEventListener("pointerup", event => {
 });
 
 selectProject(0);
+if ("IntersectionObserver" in window && location.hash !== "#project") {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadVisibleCards();
+  }, { rootMargin: "600px 0px" });
+  observer.observe(gallery);
+} else {
+  loadVisibleCards();
+}
 highlight();

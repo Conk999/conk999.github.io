@@ -1,5 +1,5 @@
 // Loaded after main.js so the static document also works without animation libraries.
-(() => {
+(async () => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const modal = document.querySelector("dialog");
   const poster = document.querySelector(".poster");
@@ -54,6 +54,17 @@
     });
   });
 
+  // Let the portrait and navigation finish before downloading optional effects.
+  if (document.readyState !== "complete") {
+    await new Promise(resolve => window.addEventListener("load", resolve, { once: true }));
+  }
+  const library = document.createElement("script");
+  library.src = "assets/vendor/framer-motion-dom.js";
+  library.fetchPriority = "low";
+  await new Promise(resolve => {
+    library.onload = library.onerror = resolve;
+    document.head.append(library);
+  });
   if (!window.Motion) return;
   const { animate, hover, press, stagger, inView } = Motion;
   const ease = [.19, 1, .31, 1];
@@ -67,18 +78,11 @@
     return animation;
   }
 
-  // The word wrappers mask the two lines as they slide into the poster.
-  if (!reduced.matches && scrollY === 0 && !location.hash) {
-    play(".surname span", { y: ["115%", "0%"] }, { duration: .82, ease });
-    play(".portrait", { opacity: [0, 1] }, { duration: .72, ease, delay: .06 });
-    play(".given span", { y: ["105%", "0%"] }, { duration: .86, delay: .12, ease });
-    play(".role, .social-rail, .scroll", { opacity: [0, 1], y: [10, 0] },
-      { duration: .55, ease, delay: stagger(.055, { startDelay: .32 }) });
-  }
-
   function reveal(nodes, offset, spacing = 0) {
     if (reduced.matches) return;
-    const items = Array.from(nodes);
+    // Never hide content that was already visible while the library loaded.
+    const items = Array.from(nodes).filter(item => item.getBoundingClientRect().top >= innerHeight);
+    if (!items.length) return;
     items.forEach(item => item.classList.add("reveal-pending"));
     inView(items, item => {
       item.classList.remove("reveal-pending");
